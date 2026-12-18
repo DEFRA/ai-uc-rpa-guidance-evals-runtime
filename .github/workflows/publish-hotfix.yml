@@ -4,40 +4,31 @@ on:
   workflow_dispatch:
 
 permissions:
-  id-token: write
-  contents: write
-  pull-requests: write
+  contents: read
 
 env:
   AWS_REGION: eu-west-2
   AWS_ACCOUNT_ID: "094954420758"
 
 jobs:
+  security-scan:
+    name: Security Scanning
+    uses: ./.github/workflows/scan.yml
+    secrets: inherit
+
   build:
     name: CDP-build-hotfix-workflow
+    needs: security-scan
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-
-      - name: Set up Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
-        with:
-          python-version-file: .python-version
-
-      - name: Run tests
-        run: |
-          pipx install uv==0.13.5
-          uv sync --frozen
-          uv run task test
-
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # 8.1.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Publish Hot Fix
-        uses: DEFRA/cdp-build-action/build-hotfix@3bc79a86e8226a0e3159380bad680ec466c16dcc
+        uses: DEFRA/cdp-build-action/build-hotfix@e48f64a5c90fe53773bce0bd5d8195fbd19aae95 # v1.7.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,9 +1,9 @@
 # Set default values for build arguments
-ARG PARENT_VERSION=2.9.0-python3.14.8
 ARG PORT=8285
 ARG PORT_DEBUG=8286
 
-FROM defradigital/python-development:${PARENT_VERSION} AS development
+# Base images are declared literally (not via ARG) so Dependabot can update them.
+FROM defradigital/python-development:2.11.0-python3.14.11 AS development
 
 ENV PATH="/home/nonroot/.venv/bin:${PATH}"
 ENV LOG_CONFIG="logging-dev.json"
@@ -27,7 +27,7 @@ EXPOSE ${PORT} ${PORT_DEBUG}
 
 CMD [ "/home/nonroot/.venv/bin/ai-uc-rpa-guidance-evals-runtime" ]
 
-FROM defradigital/python:${PARENT_VERSION} AS production
+FROM defradigital/python:2.11.0-python3.14.11 AS production
 
 ENV PATH="/home/nonroot/.venv/bin:${PATH}"
 ENV LOG_CONFIG="logging.json"
