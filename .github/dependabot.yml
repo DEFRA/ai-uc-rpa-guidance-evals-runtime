@@ -52,9 +52,7 @@ updates:
   - package-ecosystem: docker
     directory: /
 
-    # Wait 7 days after release before raising an update
-    cooldown:
-      default-days: 7
+    # No cooldown: Defra parent images are taken as soon as they are released
 
     # Group all updates into one PR per run
     groups:
