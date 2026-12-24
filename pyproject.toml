@@ -7,28 +7,28 @@ requires-python = ">=3.13"
 dependencies = [
     "asgi-logger==0.1.0",
     "aws-embedded-metrics==3.5.0",
-    "boto3==1.44.23",
+    "boto3==1.45.2",
     "dnspython==2.9.2",
     "ecs-logging==2.3.0",
-    "fastapi==0.167.0",
+    "fastapi==0.168.1",
     "httpx==0.29.0",
     "pydantic-ai-slim[bedrock]==2.80.0",
     "pydantic-settings==2.16.4",
     "pymongo[aws,encryption,snappy,zstd]==4.20.3",
-    "uvicorn==0.56.0",
+    "uvicorn==0.58.0",
 ]
 
 [dependency-groups]
 dev = [
     "debugpy==1.8.22",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "pre-commit==4.7.0",
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "pytest-mock==3.17.0",
     "pydantic-evals==2.80.0",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
     "ruff==0.17.7",
     "taskipy==1.14.1",
     "testcontainers==4.15.0",
